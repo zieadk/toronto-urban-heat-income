@@ -1,11 +1,27 @@
 # Are Lower-Income Neighbourhoods in Toronto Hotter in Summer?
 
+**[Interactive project page](https://zieadkaddoura.dev/projects/toronto-heat/)** · [zieadkaddoura.dev](https://zieadkaddoura.dev)
+
 A spatial regression study of income and satellite surface temperature across Toronto's **158 neighbourhoods**. Income on its own barely tracks surface heat (**r = 0.07**), because two opposite pathways cancel: lower-income areas have fewer trees and more building cover, which warm the surface, but also more towers, which read cool from a satellite.
 
 <p align="center">
   <img src="figures/income_heat_maps.png" width="820" alt="Two maps of Toronto neighbourhoods: low-income share from the 2021 Census, and mean summer surface heat anomaly from 31 Landsat passes">
   <br><sub>Low-income share (2021 Census) and summer surface heat (mean anomaly over 31 Landsat passes, 2023–2026).</sub>
 </p>
+
+## Research
+
+**Question.** Are lower-income neighbourhoods in Toronto hotter in summer, and can income and built form predict that heat?
+
+**Why it is open.** Lower-income areas were hotter in 72% of 25 world cities ([Chakraborty et al. 2019](https://doi.org/10.1088/1748-9326/ab3b99)) and in nearly all of 175 US urban areas ([Hsu et al. 2021](https://doi.org/10.1038/s41467-021-22799-5)). Local evidence is mixed: a Toronto thesis links surface heat to marginalization (Ma 2024), while air temperatures in Mississauga showed no income-like gradient ([Rakowska & Adams 2024](https://doi.org/10.1016/j.uclim.2024.102136)).
+
+| What the literature shows | What it decided here |
+|---|---|
+| Canopy and paving interact, and cooling is non-linear ([Ziter et al. 2019](https://doi.org/10.1073/pnas.1817561116)) | Both are predictors, with a random forest beside the linear model |
+| Building density warms surfaces, height can cool them ([Li et al. 2021](https://doi.org/10.1016/j.buildenv.2021.108132)) | Building cover and height are separate predictors |
+| Neighbouring areas are alike, so random folds overstate accuracy (Rakowska & Adams 2024) | Spatially blocked cross-validation |
+
+The full review, with notes on each paper, is in [`docs/literature.md`](docs/literature.md).
 
 ## Data
 
@@ -44,10 +60,6 @@ Out-of-fold SHAP values rank impervious surface and tree canopy first; income an
 - The income effect is small and does not survive every specification (see the last row of the first table). It also depends on how neighbours are defined.
 - The satellite measures roofs, roads and treetops at about noon, not the air people feel. Dense towers look cool from above, so these results are **not** evidence that their residents are less exposed. Checks: [ECOSTRESS afternoon scenes](docs/ecostress_afternoon_check.md), [mobile air temperature](docs/aces_air_check.md).
 - The data are cross-sectional, from different years (canopy 2018, income 2021, heat 2023–2026), and neighbourhood averages hide variation inside them.
-
-## Background and references
-
-Full review in [`docs/literature.md`](docs/literature.md). Key papers: Chakraborty et al. (2019), [income and urban heat in 25 cities](https://doi.org/10.1088/1748-9326/ab3b99); Hsu et al. (2021), [heat exposure across US cities](https://doi.org/10.1038/s41467-021-22799-5); Ziter et al. (2019), [canopy and impervious cover](https://doi.org/10.1073/pnas.1817561116); Li et al. (2021), [3D building form and LST](https://doi.org/10.1016/j.buildenv.2021.108132); Rakowska & Adams (2024), [spatial cross-validation of urban temperature](https://doi.org/10.1016/j.uclim.2024.102136).
 
 ## Team and contributions
 
