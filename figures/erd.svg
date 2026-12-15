@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1180 740" role="img" aria-labelledby="ggr381-erd-title ggr381-erd-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="ggr381-erd-title">GGR381 spatial database entity relationship diagram</title>
+<desc id="ggr381-erd-desc">Eight-table ER diagram: neighbourhood is the central entity, related one-to-many to demographics and heat_observation and one-to-one to environmental_features via foreign keys, and related to park and building by spatial join (ST_Intersects) rather than a stored foreign key. Two PostGIS raster tables: landsat_pass_raster (Landsat tiles) is clipped by neighbourhood polygons and summarised into heat_pass_hood_raster (per pass and neighbourhood), which feeds heat_observation through sql/04.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+    <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+  </marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+    <polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/>
+  </marker>
+</defs>
+
+<rect width="1180" height="740" fill="#f5f5f5"/>
+
+<!-- ============ connectors (before boxes) ============ -->
+
+<!-- neighbourhood -> demographics (1:N), up -->
+<path d="M720,239 H792 Q800,239 800,231 V122 Q800,114 808,114 H880" fill="none" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="742" y="164" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="762" y="173" fill="#eb6c36" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.04em">1 : N</text>
+
+<!-- neighbourhood -> heat_observation (1:N), small down offset -->
+<path d="M720,266 H794 Q800,266 800,272 V274 Q800,280 806,280 H880" fill="none" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="742" y="252" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="762" y="261" fill="#eb6c36" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.04em">1 : N</text>
+
+<!-- neighbourhood -> environmental_features (1:1), down -->
+<path d="M720,293 H792 Q800,293 800,301 V452 Q800,460 808,460 H880" fill="none" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="742" y="356" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="760" y="365" fill="#eb6c36" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.04em">1 : 1</text>
+
+<!-- neighbourhood <-> park, dashed spatial join, up-left -->
+<path d="M460,248 H368 Q360,248 360,240 V214 Q360,206 352,206 H260" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="378" y="228" width="82" height="12" rx="2" fill="#f5f5f5"/>
+<text x="419" y="237" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.02em">ST_INTERSECTS</text>
+
+<!-- neighbourhood <-> building, dashed spatial join, down-left -->
+<path d="M460,284 H368 Q360,284 360,292 V324 Q360,332 352,332 H260" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="378" y="266" width="82" height="12" rx="2" fill="#f5f5f5"/>
+<text x="419" y="275" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.02em">ST_INTERSECTS</text>
+
+<!-- neighbourhood polygons clip the raster (no stored key), down -->
+<path d="M590,320 V418" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="562" y="363" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="590" y="372" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.02em">ST_CLIP</text>
+
+<!-- landsat_pass_raster -> heat_pass_hood_raster, zonal statistics (sql/04a) -->
+<path d="M260,486 H458" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="290" y="474" width="140" height="12" rx="2" fill="#f5f5f5"/>
+<text x="360" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.02em">ST_SUMMARYSTATS (04a)</text>
+
+<!-- ============ entities ============ -->
+
+<!-- neighbourhood (focal / hub) -->
+<g>
+  <rect x="460" y="212" width="260" height="108" rx="6" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36" stroke-width="1.2"/>
+  <rect x="472" y="222" width="46" height="14" rx="2" fill="none" stroke="#eb6c36" stroke-opacity="0.55" stroke-width="0.8"/>
+  <text x="495" y="232" fill="#eb6c36" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+  <text x="590" y="245" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">neighbourhood</text>
+  <line x1="472" y1="252" x2="708" y2="252" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+  <text x="472" y="266" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#neighbourhood_id</text>
+  <text x="708" y="266" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="472" y="280" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">name</text>
+  <text x="708" y="280" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">TEXT</text>
+  <text x="472" y="294" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">area_m2</text>
+  <text x="708" y="294" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="472" y="308" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">geom</text>
+  <text x="708" y="308" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">GEOM(MPoly)</text>
+</g>
+
+<!-- demographics -->
+<g>
+  <rect x="880" y="40" width="260" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <rect x="892" y="50" width="46" height="14" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.40" stroke-width="0.8"/>
+  <text x="915" y="60" fill="#2d3142" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+  <text x="1010" y="73" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">demographics</text>
+  <line x1="892" y1="80" x2="1128" y2="80" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+  <text x="892" y="94" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#demographic_id</text>
+  <text x="1128" y="94" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="892" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace">&#8594;neighbourhood_id</text>
+  <text x="1128" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="892" y="122" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">census_year</text>
+  <text x="1128" y="122" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="892" y="136" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">population</text>
+  <text x="1128" y="136" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="892" y="150" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">low_income_pct</text>
+  <text x="1128" y="150" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="164" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">median_income</text>
+  <text x="1128" y="164" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="178" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">population_density</text>
+  <text x="1128" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+</g>
+
+<!-- heat_observation -->
+<g>
+  <rect x="880" y="220" width="260" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <rect x="892" y="230" width="46" height="14" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.40" stroke-width="0.8"/>
+  <text x="915" y="240" fill="#2d3142" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+  <text x="1010" y="253" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">heat_observation</text>
+  <line x1="892" y1="260" x2="1128" y2="260" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+  <text x="892" y="274" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#heat_id</text>
+  <text x="1128" y="274" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="892" y="288" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace">&#8594;neighbourhood_id</text>
+  <text x="1128" y="288" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="892" y="302" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">observation_date</text>
+  <text x="1128" y="302" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">DATE</text>
+  <text x="892" y="316" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">mean_lst</text>
+  <text x="1128" y="316" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="330" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">max_lst</text>
+  <text x="1128" y="330" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="344" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">anomaly_c</text>
+  <text x="1128" y="344" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="358" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">clear_frac</text>
+  <text x="1128" y="358" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+</g>
+
+<!-- environmental_features -->
+<g>
+  <rect x="880" y="400" width="260" height="232" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+  <rect x="892" y="410" width="46" height="14" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.40" stroke-width="0.8"/>
+  <text x="915" y="420" fill="#2d3142" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+  <text x="1010" y="433" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">environmental_features</text>
+  <line x1="892" y1="440" x2="1128" y2="440" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+  <text x="892" y="454" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#&#8594;neighbourhood_id</text>
+  <text x="1128" y="454" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="892" y="468" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">park_pct</text>
+  <text x="1128" y="468" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="482" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">building_pct</text>
+  <text x="1128" y="482" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="496" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">canopy_pct</text>
+  <text x="1128" y="496" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="510" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">impervious_pct</text>
+  <text x="1128" y="510" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="524" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">mapped_area_m2</text>
+  <text x="1128" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="538" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">dist_lake_m</text>
+  <text x="1128" y="538" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="552" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">bldg_volume_m</text>
+  <text x="1128" y="552" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="566" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">bldg_height_m</text>
+  <text x="1128" y="566" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="580" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">tall_pct</text>
+  <text x="1128" y="580" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="594" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">shadow_pct</text>
+  <text x="1128" y="594" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="608" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">industrial_pct</text>
+  <text x="1128" y="608" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="892" y="622" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">dist_expressway_m</text>
+  <text x="1128" y="622" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+</g>
+
+<!-- park -->
+<g>
+  <rect x="40" y="160" width="220" height="92" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+  <rect x="52" y="170" width="46" height="14" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.40" stroke-width="0.8"/>
+  <text x="75" y="180" fill="#2d3142" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+  <text x="150" y="193" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">park</text>
+  <line x1="52" y1="200" x2="248" y2="200" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+  <text x="52" y="214" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#park_id</text>
+  <text x="248" y="214" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="52" y="228" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">name</text>
+  <text x="248" y="228" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">TEXT</text>
+  <text x="52" y="242" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">geom</text>
+  <text x="248" y="242" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">GEOM(MPoly)</text>
+</g>
+
+<!-- building -->
+<g>
+  <rect x="40" y="292" width="220" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+  <rect x="52" y="302" width="46" height="14" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.40" stroke-width="0.8"/>
+  <text x="75" y="312" fill="#2d3142" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+  <text x="150" y="325" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">building</text>
+  <line x1="52" y1="332" x2="248" y2="332" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+  <text x="52" y="346" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#building_id</text>
+  <text x="248" y="346" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="52" y="360" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">geom</text>
+  <text x="248" y="360" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">GEOM(MPoly)</text>
+</g>
+
+<!-- landsat_pass_raster (PostGIS raster; created by run_all.py) -->
+<g>
+  <rect x="40" y="440" width="220" height="96" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#7a8399" stroke-width="1"/>
+  <rect x="52" y="450" width="46" height="14" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.40" stroke-width="0.8"/>
+  <text x="75" y="460" fill="#2d3142" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">RASTER</text>
+  <text x="150" y="477" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">landsat_pass_raster</text>
+  <line x1="52" y1="484" x2="248" y2="484" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+  <text x="52" y="498" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#rid</text>
+  <text x="248" y="498" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="52" y="512" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">rast</text>
+  <text x="248" y="512" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">RASTER (2 bands)</text>
+  <text x="52" y="526" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">filename</text>
+  <text x="248" y="526" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">TEXT</text>
+</g>
+
+<!-- heat_pass_hood_raster (created by sql/04a) -->
+<g>
+  <rect x="460" y="420" width="260" height="152" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#7a8399" stroke-width="1"/>
+  <rect x="472" y="430" width="46" height="14" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.40" stroke-width="0.8"/>
+  <text x="495" y="440" fill="#2d3142" font-size="7" font-family="'Geist Mono',monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+  <text x="590" y="453" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">heat_pass_hood_raster</text>
+  <line x1="472" y1="460" x2="708" y2="460" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+  <text x="472" y="474" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#observation_date</text>
+  <text x="708" y="474" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">DATE</text>
+  <text x="472" y="488" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono',monospace">#neighbourhood_id</text>
+  <text x="708" y="488" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="472" y="502" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">mean_lst</text>
+  <text x="708" y="502" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="472" y="516" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">max_lst</text>
+  <text x="708" y="516" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">FLOAT</text>
+  <text x="472" y="530" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">n_clear</text>
+  <text x="708" y="530" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="472" y="544" fill="#2d3142" font-size="9" font-family="'Geist Mono',monospace">n_land</text>
+  <text x="708" y="544" fill="#4f5d75" font-size="9" font-family="'Geist Mono',monospace" text-anchor="end">INT</text>
+  <text x="472" y="562" fill="#7a8399" font-size="8" font-family="'Geist Mono',monospace">→ CSV → heat_observation (sql/04)</text>
+</g>
+
+<!-- ============ legend ============ -->
+<line x1="30" y1="640" x2="1150" y2="640" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+<text x="30" y="658" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" letter-spacing="0.14em">LEGEND</text>
+
+<rect x="30" y="672" width="14" height="14" rx="6" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36" stroke-width="1.2"/>
+<text x="52" y="683" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">central entity (neighbourhood)</text>
+
+<line x1="330" y1="678" x2="354" y2="678" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text x="362" y="681" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">stored foreign key (1:N or 1:1)</text>
+
+<line x1="660" y1="678" x2="684" y2="678" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="692" y="681" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">computed by spatial / raster operation, no stored key</text>
+
+<rect x="30" y="696" width="14" height="14" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#7a8399" stroke-width="1"/>
+<text x="52" y="707" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">PostGIS raster tables: created by their loaders (raster2pgsql, sql/04a); reference DDL in sql/01</text>
+
+<text x="30" y="728" fill="#7a8399" font-size="8" font-family="'Geist Mono',monospace"># = primary key   &#8594; = foreign key</text>
+
+</svg>

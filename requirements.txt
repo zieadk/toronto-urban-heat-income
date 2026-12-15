@@ -1,0 +1,6 @@
+# pip install -r requirements.txt   (inside a venv: python3 -m venv .venv)
+# rasterio ships its own GDAL in the wheel (macOS/Linux/Windows), so no separate GDAL build is needed.
+# Pinned to the versions the shortlist was generated with.
+rasterio==1.5.1
+numpy==2.5.3
+openpyxl==3.1.5

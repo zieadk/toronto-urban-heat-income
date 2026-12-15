@@ -1,0 +1,70 @@
+neighbourhood_id,readings,days,air_anom_daymean,air_anom_detrended,name,heat_anomaly_c,dist_lake_m
+1,154,3,-0.282,-0.032,West Humber-Clairville,2.271,13785.499
+2,54,2,-1.106,-0.152,Mount Olive-Silverstone-Jamestown,-0.336,15797.653
+4,7,1,-0.689,-0.545,Rexdale-Kipling,0.683,12728.516
+5,21,2,-0.117,0.426,Elms-Old Rexdale,-2.125,11708.379
+6,61,3,0.59,0.327,Kingsview Village-The Westway,-0.563,9672.108
+7,47,3,0.86,0.582,Willowridge-Martingrove-Richview,0.504,8836.452
+8,40,1,0.743,0.679,Humber Heights-Westmount,-1.458,7813.856
+9,25,1,0.447,0.393,Edenbridge-Humber Valley,-2.745,6002.315
+11,68,3,0.687,0.47,Eringate-Centennial-West Deane,-1.07,8518.0
+12,4,1,-0.264,-0.242,Markland Wood,-0.857,5838.284
+13,15,2,-0.19,-0.346,Etobicoke West Mall,0.452,6829.173
+15,13,1,0.371,0.321,Kingsway South,-2.515,3979.791
+16,80,2,0.203,0.011,Stonegate-Queensway,-1.494,2194.46
+20,10,1,-0.078,-0.027,Alderwood,0.798,1901.803
+21,56,2,-1.106,0.073,Humber Summit,4.039,15578.239
+23,36,3,0.064,-0.016,Pelmo Park-Humberlea,0.403,10465.632
+24,27,2,-0.109,-0.243,Black Creek,1.654,15079.113
+25,28,2,-0.475,-0.414,Glenfield-Jane Heights,2.017,12833.476
+27,399,8,0.261,0.194,York University Heights,2.425,14503.404
+28,7,1,-0.032,-0.382,Rustic,0.791,8857.28
+29,33,2,0.577,0.324,Maple Leaf,1.055,8907.036
+30,26,2,0.989,0.837,Brookhaven-Amesbury,1.647,7459.158
+31,42,4,-0.534,-0.2,Yorkdale-Glen Park,3.594,8577.733
+32,17,3,0.849,-0.117,Englemount-Lawrence,1.161,9314.492
+33,83,4,0.407,0.136,Clanton Park,1.085,11631.52
+34,328,10,0.656,0.056,Bathurst Manor,-0.623,14147.084
+35,230,2,-0.523,-0.046,Westminster-Branson,-1.159,15703.899
+38,11,1,1.943,0.805,Lansing-Westgate,-3.188,12965.826
+39,81,1,0.861,-0.12,Bedford Park-Nortown,-0.015,10520.521
+56,1,1,0.471,0.557,Leaside-Bennington,-2.172,6131.915
+57,8,1,0.271,0.367,Broadview North,-2.894,4330.268
+63,67,2,-0.816,-0.698,The Beaches,-2.309,595.103
+67,2,1,0.021,0.129,Playter Estates-Danforth,0.108,3431.003
+68,8,1,-0.017,0.102,North Riverdale,-0.85,2545.722
+70,156,2,-0.886,-0.605,South Riverdale,-2.519,0.0
+71,2,1,0.113,0.154,Cabbagetown-South St.James Town,-2.598,2312.593
+73,26,1,-0.16,-0.124,Moss Park,0.724,1169.438
+74,3,1,0.537,0.574,North St.James Town,-1.168,2752.194
+78,34,2,0.151,0.243,Kensington-Chinatown,1.984,1761.297
+79,158,3,0.103,0.386,University,1.538,2805.21
+80,2,1,0.471,-0.098,Palmerston-Little Italy,2.676,3003.787
+85,61,2,-1.483,-1.518,South Parkdale,-1.576,248.985
+87,36,2,-1.155,-1.485,High Park-Swansea,-4.88,1087.765
+89,35,1,0.86,0.385,Runnymede-Bloor West Village,1.217,3142.997
+94,29,3,0.014,0.517,Wychwood,1.773,4827.545
+95,64,3,0.159,0.5,Annex,0.604,3835.345
+96,35,3,0.991,0.67,Casa Loma,-1.657,5020.602
+98,27,1,0.293,0.328,Rosedale-Moore Park,-3.427,4239.538
+101,53,1,-0.11,-0.693,Forest Hill South,-1.255,6515.897
+102,42,3,-0.503,-0.088,Forest Hill North,-0.257,7683.531
+106,73,3,-0.407,0.292,Humewood-Cedarvale,-0.212,6303.526
+107,37,2,1.8,0.899,Oakwood Village,3.314,5803.043
+111,19,1,0.884,0.364,Rockcliffe-Smythe,-0.773,4990.516
+113,18,1,1.202,1.128,Weston,0.828,8536.505
+115,13,1,0.298,-0.239,Mount Dennis,-0.843,6511.88
+154,67,3,-0.265,0.137,Oakdale-Beverley Heights,1.088,10772.024
+155,86,4,0.053,0.291,Downsview,0.544,11350.187
+158,7,1,0.136,-0.237,Islington,-0.877,5982.527
+159,50,2,0.655,0.409,Etobicoke City Centre,2.409,4146.163
+160,10,1,0.212,0.238,Mimico-Queensway,0.875,1520.522
+161,9,1,-0.288,-0.286,Humber Bay Shores,-5.397,78.11
+163,43,2,-1.562,-1.621,Fort York-Liberty Village,-1.487,377.804
+164,25,2,0.081,0.145,Wellington Place,-0.367,886.972
+165,61,3,-0.902,-0.721,Harbourfront-CityPlace,-1.876,173.157
+166,69,2,-1.219,-0.917,St Lawrence-East Bayfront-The Islands,-5.338,0.0
+167,15,2,0.178,0.212,Church-Wellesley,-0.031,2721.08
+168,3,1,0.263,0.301,Downtown Yonge East,0.015,1428.942
+169,19,2,-0.371,-0.37,Bay-Cloverhill,-1.712,2817.119
+170,1,1,0.112,-0.184,Yonge-Bay Corridor,-1.431,1439.304

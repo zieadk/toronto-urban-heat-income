@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 760 540" role="img" aria-labelledby="ggr381-pw-title ggr381-pw-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="ggr381-pw-title">GGR381 Part A pathway: income, density, trees, paving, building height and surface heat</title>
+<desc id="ggr381-pw-desc">Pathway diagram with Pearson correlations across 158 Toronto neighbourhoods. Warming pathway: low-income share to population density +0.50, density to tree canopy -0.34 and to paving +0.59, low-income share to canopy -0.36 and to paving +0.39, canopy to surface heat -0.67, paving to surface heat +0.63. Cancelling branch: low-income share to building height +0.54, building height to surface heat -0.18. Net low-income share to surface heat r = +0.07.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+  <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#457b9d"/></marker>
+</defs>
+<rect width="760" height="540" fill="#f5f5f5"/>
+<!-- connectors (drawn before boxes) -->
+<path d="M160,200 H208" fill="none" stroke="#eb6c36" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M360,186 L408,118" fill="none" stroke="#eb6c36" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M360,214 L408,282" fill="none" stroke="#eb6c36" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M90,170 V58 Q90,48 100,48 H475 Q485,48 485,58 V78" fill="none" stroke="#eb6c36" stroke-width="1" marker-end="url(#arrow-accent)"/>
+<path d="M130,230 V330 Q130,340 140,340 H475 Q485,340 485,330 V322" fill="none" stroke="#eb6c36" stroke-width="1" marker-end="url(#arrow-accent)"/>
+<path d="M560,118 L598,186" fill="none" stroke="#eb6c36" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M560,282 L598,214" fill="none" stroke="#eb6c36" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M50,230 V400 Q50,410 60,410 H298" fill="none" stroke="#457b9d" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<path d="M450,410 H660 Q670,410 670,400 V232" fill="none" stroke="#457b9d" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<!-- nodes -->
+<g>
+  <rect x="20" y="170" width="140" height="60" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#2d3142" stroke-width="1"/>
+  <text x="90.0" y="197" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Low-income share</text>
+  <text x="90.0" y="215" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono',monospace" text-anchor="middle">low_income_pct</text>
+</g>
+<g>
+  <rect x="210" y="170" width="150" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="285.0" y="197" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Population density</text>
+  <text x="285.0" y="215" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono',monospace" text-anchor="middle">people per km²</text>
+</g>
+<g>
+  <rect x="410" y="80" width="150" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="485.0" y="107" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Tree canopy</text>
+  <text x="485.0" y="125" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono',monospace" text-anchor="middle">canopy_pct</text>
+</g>
+<g>
+  <rect x="410" y="260" width="150" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="485.0" y="287" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Paving</text>
+  <text x="485.0" y="305" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono',monospace" text-anchor="middle">impervious_pct</text>
+</g>
+<g>
+  <rect x="600" y="170" width="140" height="60" rx="6" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36" stroke-width="1"/>
+  <text x="670.0" y="197" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Surface heat</text>
+  <text x="670.0" y="215" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono',monospace" text-anchor="middle">heat_anomaly_c</text>
+</g>
+<g>
+  <rect x="300" y="380" width="150" height="60" rx="6" fill="#457b9d" fill-opacity="0.08" stroke="#457b9d" stroke-width="1"/>
+  <text x="375.0" y="407" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Building height</text>
+  <text x="375.0" y="425" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono',monospace" text-anchor="middle">bldg_height_m</text>
+</g>
+<!-- correlation labels -->
+<rect x="164.5" y="181" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="184" y="190" fill="#eb6c36" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">+0.50</text>
+<rect x="352.5" y="137" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="372" y="146" fill="#eb6c36" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">−0.34</text>
+<rect x="352.5" y="253" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="372" y="262" fill="#eb6c36" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">+0.59</text>
+<rect x="270.5" y="43" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="290" y="52" fill="#eb6c36" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">−0.36</text>
+<rect x="280.5" y="335" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="300" y="344" fill="#eb6c36" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">+0.39</text>
+<rect x="572.5" y="137" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="592" y="146" fill="#eb6c36" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">−0.67</text>
+<rect x="572.5" y="253" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="592" y="262" fill="#eb6c36" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">+0.63</text>
+<rect x="160.5" y="405" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="180" y="414" fill="#457b9d" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">+0.54</text>
+<rect x="540.5" y="405" width="39.0" height="13" rx="2" fill="#f5f5f5"/><text x="560" y="414" fill="#457b9d" font-size="10" font-weight="600" font-family="'Geist Mono',monospace" text-anchor="middle">−0.18</text>
+<!-- legend -->
+<line x1="20" y1="462" x2="740" y2="462" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+<text x="20" y="480" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" letter-spacing="0.14em">LEGEND</text>
+<line x1="20" y1="496" x2="44" y2="496" stroke="#eb6c36" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<text x="52" y="499" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">warming pathway: denser, fewer trees, more paving</text>
+<line x1="400" y1="496" x2="424" y2="496" stroke="#457b9d" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<text x="432" y="499" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">cancelling branch: taller buildings read cooler</text>
+<text x="20" y="518" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">numbers = Pearson r across 158 neighbourhoods (correlations, not effect sizes) · net low-income share vs surface heat r = +0.07</text>
+<text x="20" y="532" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">density = people per km² of mapped land (open lake excluded) · source: notebooks/02_part_a_stats.py section 4</text>
+</svg>
